@@ -425,6 +425,16 @@ footer{
 .header-share-button span{font-size:17px;margin-right:5px}
 @media(max-width:520px){.header-share-wrap{top:8px;right:10px}.header-share-button{padding:8px 12px;font-size:12px}.header-share-button span{font-size:15px}}
 
+
+/* 画像の長押し保存・ドラッグ・選択を抑止（完全な保存防止ではありません） */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 </style>
 </head>
 <body>
@@ -694,6 +704,20 @@ footer{
         window.prompt('このURLをコピーしてシェアしてください', shareData.url);
       }
     }
+  });
+})();
+</script>
+
+
+<script>
+(() => {
+  'use strict';
+  // 画像上の右クリックメニューとドラッグによる保存操作を抑止します。
+  document.addEventListener('contextmenu', event => {
+    if (event.target && event.target.closest('img')) event.preventDefault();
+  });
+  document.addEventListener('dragstart', event => {
+    if (event.target && event.target.closest('img')) event.preventDefault();
   });
 })();
 </script>
