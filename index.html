@@ -335,7 +335,7 @@ footer{
 .notice-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:5px;color:#9eb2df;font-size:11px}
 .notice-tag{padding:3px 8px;border-radius:99px;background:#ff3e9130;color:#ff8dbd;border:1px solid #ff3e9166;font-weight:800}
 .notice-title{margin:0 0 5px;color:#fff;font-size:15px;font-weight:900}
-.notice-body{margin:0;color:#cbd7f2;font-size:13px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.notice-body{margin:0;color:#cbd7f2;font-size:13px;line-height:1.65;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal;text-align:left;min-width:0}
 .notice-empty{display:block;width:100%;box-sizing:border-box;margin:0;padding:17px 4px;text-align:center;color:#9eafd6;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden}
 @media(max-width:520px){.notice-section{padding:0 13px;margin:20px auto 24px}.notice-panel{padding:13px}.notice-heading{align-items:flex-start}}
 
@@ -542,6 +542,14 @@ img {
 <p>うるふが寝ている間にこっそり作戦！</p>
 </div>
 </a>
+<a class="game-card" href="https://500en.github.io/shimijan/" rel="noopener noreferrer" target="_blank">
+<div class="art"><img alt="しみず大ジャンプ" src="shimizu-daijump.webp" loading="lazy"/><span class="play">PLAY <b>↗</b></span></div>
+<div class="card-copy">
+<div class="game-en">SHIMIZU DAIJUMP</div>
+<h2>しみず大ジャンプ</h2>
+<p>トランポリンで高くジャンプしよう！</p>
+</div>
+</a>
 </section>
 </main>
 <section aria-label="PVコーナー" class="pv-section">
@@ -619,6 +627,17 @@ img {
   cards.forEach(card => observer.observe(card));
 })();
 </script>
+<script>
+/* ===== 公開用のお知らせデータ ===== */
+window.__NOTICE_DATA__ = [
+  {
+    date: '2026.12.18',
+    title: 'しみず大ジャンプを追加しました',
+    body: '新しいミニゲーム「しみず大ジャンプ」が登場！ぜひ遊んでみてください。'
+  }
+];
+</script>
+
 <script>
 (() => {
   'use strict';
